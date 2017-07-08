@@ -72,6 +72,67 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-记一次gradle多渠道，功能分割" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2017/07/08/记一次gradle多渠道，功能分割/" class="article-date">
+  <time datetime="2017-07-08T11:07:52.000Z" itemprop="datePublished">2017-07-08</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2017/07/08/记一次gradle多渠道，功能分割/">记一次gradle多渠道，功能分割</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <!-- Table of Contents -->
+        
+        <h2 id="PM-的需求"><a href="#PM-的需求" class="headerlink" title="PM 的需求"></a>PM 的需求</h2><p>使用最新的版本1.1.2   如何实现高度自动化</p>
+<p>1.名字 直播帝XXX ,XXX吧（有的平台不让叫直播）</p>
+<p>羽毛球  乒乓球  网球  台球  排球</p>
+<p>直播帝排球  我爱排球</p>
+<p>2.版本号 1.0.0   内部版本号 100</p>
+<p>3.渠道  tg_ymq  tg_tq  tg_wq  tg<em>ppq    tg</em>其它渠道</p>
+<p>4.包名  com.zhibodi.paiqiu  com.zhibodi.wangqiu  com.zhibodi.pingpangqiu</p>
+<p>5.首页标题  = 应用名 </p>
+<p>6.主色调（tab） 、应用图标统一</p>
+<p>7.发现内的图标</p>
+<p>7.第一版本内容：   比赛  新闻  视频  发现（固定的）</p>
+<p>PM这个需求主要是做ASO，主APP可以获得所有赛事的信息，子包需要将主包的功能分离，尽量复用主包的代码</p>
+<h2 id="主包的UI结构"><a href="#主包的UI结构" class="headerlink" title="主包的UI结构"></a>主包的UI结构</h2><ol>
+<li>底部的Tab采用RecyclerView来实现，其中Tab的资源文件是本地，这个图片每个专版的图标主色调不一样，<br>所以RecyclerView的Adapter需要重写</li>
+<li>MainActivity布局：FrameLayout作为四个Tab功能的实现占位符，recyclerView的Item点击实现事件<br>实现往FrameLayout里添加Fragment(第一次add,之后show,hide);<h3 id="主页结构"><a href="#主页结构" class="headerlink" title="主页结构"></a>主页结构</h3><img src="image/首页.png" alt="MainActivity Layout结构"><br>采用TabLayout+ViewPager,ViewPager里的Fragment实现了懒加载</li>
+</ol>
+<h3 id="赛事结构"><a href="#赛事结构" class="headerlink" title="赛事结构"></a>赛事结构</h3><p>赛事页主要是一个RecyclerView</p>
+<h3 id="新闻结构"><a href="#新闻结构" class="headerlink" title="新闻结构"></a>新闻结构</h3><p>新闻页，TabLayout+ViewPager,外层ViewPager里的Fragment再嵌套一个TabLayout+ViewPager,其中允许外层的ViewPager侧滑<br>禁止内层ViewPager,也就是在内层ViewPager滑动，带动是外层ViewPager侧滑，而不是内层</p>
+<h3 id="发现页"><a href="#发现页" class="headerlink" title="发现页"></a>发现页</h3><p>发现页，采用一个recycler实现，图片服务传来的。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/" data-id="cj4v95b5o0003l4h88n64i45r" class="article-share-link">分享</a>
+      
+      
+      
+  <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Android/">Android</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+ 
+
+
+  
     <article id="post-我的博客" class="article article-type-post" itemscope itemprop="blogPost">
   <div class="article-meta">
     <a href="/2017/06/17/我的博客/" class="article-date">
@@ -104,7 +165,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://cfm880.github.io/2017/06/17/我的博客/" data-id="cj40us6jd000178h83n4vozax" class="article-share-link">分享</a>
+      <a data-url="http://cfm880.github.io/2017/06/17/我的博客/" data-id="cj4v95b5p0004l4h877rwwe4h" class="article-share-link">分享</a>
       
       
       
@@ -148,7 +209,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://cfm880.github.io/2016/03/05/git-版本回退-并更新到git仓库/" data-id="cj40us6ji000378h84d7fdaje" class="article-share-link">分享</a>
+      <a data-url="http://cfm880.github.io/2016/03/05/git-版本回退-并更新到git仓库/" data-id="cj4v95b5j0001l4h89g38g261" class="article-share-link">分享</a>
       
       
       
@@ -196,7 +257,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://cfm880.github.io/2015/12/11/Ubuntu终端只显示当前文件目录/" data-id="cj40us6j8000078h8u13x1cy8" class="article-share-link">分享</a>
+      <a data-url="http://cfm880.github.io/2015/12/11/Ubuntu终端只显示当前文件目录/" data-id="cj4v95b5f0000l4h8gkg5yqq5" class="article-share-link">分享</a>
       
       
       
@@ -247,7 +308,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title tagcloud">标签云</h3>
     <div class="widget tagcloud">
-      <a href="/tags/Linux/" style="font-size: 14px;">Linux</a> <a href="/tags/git/" style="font-size: 14px;">git</a> <a href="/tags/博客/" style="font-size: 14px;">博客</a>
+      <a href="/tags/Android/" style="font-size: 14px;">Android</a> <a href="/tags/Linux/" style="font-size: 14px;">Linux</a> <a href="/tags/git/" style="font-size: 14px;">git</a> <a href="/tags/博客/" style="font-size: 14px;">博客</a>
     </div>
   </div>
 
@@ -257,6 +318,10 @@
     <h3 class="widget-title recent-posts">最新文章</h3>
     <div class="widget">
       <ul>
+        
+          <li>
+            <a href="/2017/07/08/记一次gradle多渠道，功能分割/">记一次gradle多渠道，功能分割</a>
+          </li>
         
           <li>
             <a href="/2017/06/17/我的博客/">我的博客</a>
@@ -279,7 +344,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title archive">归档</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/06/">六月 2017</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/03/">三月 2016</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/12/">十二月 2015</a><span class="archive-list-count">1</span></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/07/">七月 2017</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/06/">六月 2017</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/03/">三月 2016</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/12/">十二月 2015</a><span class="archive-list-count">1</span></li></ul>
     </div>
   </div>
 

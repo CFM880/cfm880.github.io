@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  <title>记一次gradle多渠道，功能分割 | 程方明</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="PM 的需求使用最新的版本1.1.2   如何实现高度自动化 1.名字 直播帝XXX ,XXX吧（有的平台不让叫直播） 羽毛球  乒乓球  网球  台球  排球 直播帝排球  我爱排球 2.版本号 1.0.0   内部版本号 100 3.渠道  tg_ymq  tg_tq  tg_wq  tgppq    tg其它渠道 4.包名  com.zhibodi.paiqiu  com.zhibodi.w">
+<meta name="keywords" content="Android">
+<meta property="og:type" content="article">
+<meta property="og:title" content="记一次gradle多渠道，功能分割">
+<meta property="og:url" content="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/index.html">
+<meta property="og:site_name" content="程方明">
+<meta property="og:description" content="PM 的需求使用最新的版本1.1.2   如何实现高度自动化 1.名字 直播帝XXX ,XXX吧（有的平台不让叫直播） 羽毛球  乒乓球  网球  台球  排球 直播帝排球  我爱排球 2.版本号 1.0.0   内部版本号 100 3.渠道  tg_ymq  tg_tq  tg_wq  tgppq    tg其它渠道 4.包名  com.zhibodi.paiqiu  com.zhibodi.w">
+<meta property="og:image" content="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/image/首页.png">
+<meta property="og:updated_time" content="2017-07-08T12:43:09.000Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="记一次gradle多渠道，功能分割">
+<meta name="twitter:description" content="PM 的需求使用最新的版本1.1.2   如何实现高度自动化 1.名字 直播帝XXX ,XXX吧（有的平台不让叫直播） 羽毛球  乒乓球  网球  台球  排球 直播帝排球  我爱排球 2.版本号 1.0.0   内部版本号 100 3.渠道  tg_ymq  tg_tq  tg_wq  tgppq    tg其它渠道 4.包名  com.zhibodi.paiqiu  com.zhibodi.w">
+<meta name="twitter:image" content="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/image/首页.png">
+  
+    <link rel="alternate" href="/atom.xml" title="程方明" type="application/atom+xml">
+  
+  
+    <link rel="icon" href="/favicon.png">
+  
+  
+    
+  
+  <link rel="stylesheet" href="/css/style.css">
+  
+
+</head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    
+    <div id="header-inner" class="inner">
+      <nav id="sub-nav">
+        
+          <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS Feed"></a>
+        
+        <a id="nav-search-btn" class="nav-icon" title="搜索"></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://cfm880.github.io"></form>
+      </div>
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"></a>
+        
+          <a class="main-nav-link" href="/">首页</a>
+        
+          <a class="main-nav-link" href="/archives">归档</a>
+        
+          <a class="main-nav-link" href="/about">关于</a>
+        
+      </nav>
+      
+    </div>
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">程方明</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">Android Java Linux</a>
+        </h2>
+      
+    </div>
+  </div>
+</header>
+      <div class="outer">
+        <section id="main"><article id="post-记一次gradle多渠道，功能分割" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="/2017/07/08/记一次gradle多渠道，功能分割/" class="article-date">
+  <time datetime="2017-07-08T11:07:52.000Z" itemprop="datePublished">2017-07-08</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="article-title" itemprop="name">
+      记一次gradle多渠道，功能分割
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <!-- Table of Contents -->
+        
+        <h2 id="PM-的需求"><a href="#PM-的需求" class="headerlink" title="PM 的需求"></a>PM 的需求</h2><p>使用最新的版本1.1.2   如何实现高度自动化</p>
+<p>1.名字 直播帝XXX ,XXX吧（有的平台不让叫直播）</p>
+<p>羽毛球  乒乓球  网球  台球  排球</p>
+<p>直播帝排球  我爱排球</p>
+<p>2.版本号 1.0.0   内部版本号 100</p>
+<p>3.渠道  tg_ymq  tg_tq  tg_wq  tg<em>ppq    tg</em>其它渠道</p>
+<p>4.包名  com.zhibodi.paiqiu  com.zhibodi.wangqiu  com.zhibodi.pingpangqiu</p>
+<p>5.首页标题  = 应用名 </p>
+<p>6.主色调（tab） 、应用图标统一</p>
+<p>7.发现内的图标</p>
+<p>7.第一版本内容：   比赛  新闻  视频  发现（固定的）</p>
+<p>PM这个需求主要是做ASO，主APP可以获得所有赛事的信息，子包需要将主包的功能分离，尽量复用主包的代码</p>
+<h2 id="主包的UI结构"><a href="#主包的UI结构" class="headerlink" title="主包的UI结构"></a>主包的UI结构</h2><ol>
+<li>底部的Tab采用RecyclerView来实现，其中Tab的资源文件是本地，这个图片每个专版的图标主色调不一样，<br>所以RecyclerView的Adapter需要重写</li>
+<li>MainActivity布局：FrameLayout作为四个Tab功能的实现占位符，recyclerView的Item点击实现事件<br>实现往FrameLayout里添加Fragment(第一次add,之后show,hide);<h3 id="主页结构"><a href="#主页结构" class="headerlink" title="主页结构"></a>主页结构</h3><img src="http://cfm880.github.io/public/2017/07/08/记一次gradle多渠道，功能分割/首页.png" alt="MainActivity Layout结构"><br>采用TabLayout+ViewPager,ViewPager里的Fragment实现了懒加载</li>
+</ol>
+<h3 id="赛事结构"><a href="#赛事结构" class="headerlink" title="赛事结构"></a>赛事结构</h3><p>赛事页主要是一个RecyclerView</p>
+<h3 id="新闻结构"><a href="#新闻结构" class="headerlink" title="新闻结构"></a>新闻结构</h3><p>新闻页，TabLayout+ViewPager,外层ViewPager里的Fragment再嵌套一个TabLayout+ViewPager,其中允许外层的ViewPager侧滑<br>禁止内层ViewPager,也就是在内层ViewPager滑动，带动是外层ViewPager侧滑，而不是内层</p>
+<h3 id="发现页"><a href="#发现页" class="headerlink" title="发现页"></a>发现页</h3><p>发现页，采用一个recycler实现，图片服务传来的。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/" data-id="cj4v95b5o0003l4h88n64i45r" class="article-share-link">分享</a>
+      
+      
+      
+  <ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Android/">Android</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2017/06/17/我的博客/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">我的博客</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+ 
+     
+  <div class="comments" id="comments">
+    
+     
+       
+      <div id="cloud-tie-wrapper" class="cloud-tie-wrapper"></div>
+    
+  </div>
+ 
+  
+
+</section>
+           
+    <aside id="sidebar">
+  
+    
+
+  
+    
+    <div class="widget-wrap">
+    
+      <div class="widget" id="toc-widget-fixed">
+      
+        <strong class="toc-title">文章目录</strong>
+        <div class="toc-widget-list">
+              <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#PM-的需求"><span class="toc-number">1.</span> <span class="toc-text">PM 的需求</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#主包的UI结构"><span class="toc-number">2.</span> <span class="toc-text">主包的UI结构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#主页结构"><span class="toc-number">2.1.</span> <span class="toc-text">主页结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#赛事结构"><span class="toc-number">2.2.</span> <span class="toc-text">赛事结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#新闻结构"><span class="toc-number">2.3.</span> <span class="toc-text">新闻结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#发现页"><span class="toc-number">2.4.</span> <span class="toc-text">发现页</span></a></li></ol></li></ol>
+          </div>
+      </div>
+    </div>
+
+  
+    
+
+  
+    
+  
+    
+  
+    
+
+  
+</aside>
+
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-left">
+      &copy; 2014 - 2017 CFM880&nbsp;|&nbsp;
+      主题 <a href="https://github.com/giscafer/hexo-theme-cafe/" target="_blank">Cafe</a>
+    </div>
+     <div id="footer-right">
+      联系方式&nbsp;|&nbsp;youemail@outlook.com
+    </div>
+  </div>
+</footer>
+ <script src="/jquery/jquery.min.js"></script>
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">首页</a>
+  
+    <a href="/archives" class="mobile-nav-link">归档</a>
+  
+    <a href="/about" class="mobile-nav-link">关于</a>
+  
+</nav>
+    <img class="back-to-top-btn" src="/images/fly-to-top.png"/>
+<script>
+// Elevator script included on the page, already.
+window.onload = function() {
+  var elevator = new Elevator({
+    selector:'.back-to-top-btn',
+    element: document.querySelector('.back-to-top-btn'),
+    duration: 1000 // milliseconds
+  });
+}
+</script>
+      
+
+  
+    <script>
+      var cloudTieConfig = {
+        url: document.location.href, 
+        sourceId: "",
+        productKey: "e2fb4051c49842xxce669e634bc983f",
+        target: "cloud-tie-wrapper"
+      };
+    </script>
+    <script src="https://img1.ws.126.net/f2e/tie/yun/sdk/loader.js"></script>
+    
+
+  
+
+
+
+  
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [ ['$','$'], ["\\(","\\)"]  ],
+          processEscapes: true,
+          skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+      })
+    </script>
+
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for (i=0; i < all.length; i += 1) {
+          all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+      })
+    </script>
+    <script type="text/javascript" src="//cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  
+
+
+ <script src="/js/is.js"></script>
+
+
+  <link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+  <script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+
+<script src="/js/script.js"></script>
+<script src="/js/elevator.js"></script>
+  </div>
+</body>
+</html>
