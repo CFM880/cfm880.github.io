@@ -5,18 +5,23 @@
   
   <title>记一次gradle多渠道，功能分割 | 程方明</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="PM 的需求使用最新的版本1.1.2   如何实现高度自动化 1.名字 直播帝XXX ,XXX吧（有的平台不让叫直播） 羽毛球  乒乓球  网球  台球  排球 直播帝排球  我爱排球 2.版本号 1.0.0   内部版本号 100 3.渠道  tg_ymq  tg_tq  tg_wq  tgppq    tg其它渠道 4.包名  com.zhibodi.paiqiu  com.zhibodi.w">
+  <meta name="description" content="PM 的需求使用最新的版本1.1.2   如何实现高度自动化 1.名字 直播帝XXX ,XXX吧（有的平台不让叫直播） 羽毛球  乒乓球  网球  台球  排球 直播帝排球  我爱排球 2.版本号 1.0.0   内部版本号 100 3.渠道名 应用市场_专版类别首拼 4.包名  通用前缀.专版类别首拼 5.首页标题  = 应用名  6.主色调（tab） 、应用图标统一 7.发现内的图标 7.第一">
 <meta name="keywords" content="Android">
 <meta property="og:type" content="article">
 <meta property="og:title" content="记一次gradle多渠道，功能分割">
 <meta property="og:url" content="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/index.html">
 <meta property="og:site_name" content="程方明">
-<meta property="og:description" content="PM 的需求使用最新的版本1.1.2   如何实现高度自动化 1.名字 直播帝XXX ,XXX吧（有的平台不让叫直播） 羽毛球  乒乓球  网球  台球  排球 直播帝排球  我爱排球 2.版本号 1.0.0   内部版本号 100 3.渠道  tg_ymq  tg_tq  tg_wq  tgppq    tg其它渠道 4.包名  com.zhibodi.paiqiu  com.zhibodi.w">
+<meta property="og:description" content="PM 的需求使用最新的版本1.1.2   如何实现高度自动化 1.名字 直播帝XXX ,XXX吧（有的平台不让叫直播） 羽毛球  乒乓球  网球  台球  排球 直播帝排球  我爱排球 2.版本号 1.0.0   内部版本号 100 3.渠道名 应用市场_专版类别首拼 4.包名  通用前缀.专版类别首拼 5.首页标题  = 应用名  6.主色调（tab） 、应用图标统一 7.发现内的图标 7.第一">
 <meta property="og:image" content="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/2017/07/08/记一次gradle多渠道，功能分割/首页.png">
-<meta property="og:updated_time" content="2017-07-08T12:46:53.000Z">
+<meta property="og:image" content="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/2017/07/08/记一次gradle多渠道，功能分割/赛事.jpg">
+<meta property="og:image" content="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/2017/07/08/记一次gradle多渠道，功能分割/新闻页.jpg">
+<meta property="og:image" content="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/2017/07/08/记一次gradle多渠道，功能分割/新闻页.jpg">
+<meta property="og:image" content="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/2017/07/08/记一次gradle多渠道，功能分割/主包目录结构.jpg">
+<meta property="og:image" content="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/2017/07/08/记一次gradle多渠道，功能分割/子包结构.jpg">
+<meta property="og:updated_time" content="2017-07-08T15:22:38.000Z">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="记一次gradle多渠道，功能分割">
-<meta name="twitter:description" content="PM 的需求使用最新的版本1.1.2   如何实现高度自动化 1.名字 直播帝XXX ,XXX吧（有的平台不让叫直播） 羽毛球  乒乓球  网球  台球  排球 直播帝排球  我爱排球 2.版本号 1.0.0   内部版本号 100 3.渠道  tg_ymq  tg_tq  tg_wq  tgppq    tg其它渠道 4.包名  com.zhibodi.paiqiu  com.zhibodi.w">
+<meta name="twitter:description" content="PM 的需求使用最新的版本1.1.2   如何实现高度自动化 1.名字 直播帝XXX ,XXX吧（有的平台不让叫直播） 羽毛球  乒乓球  网球  台球  排球 直播帝排球  我爱排球 2.版本号 1.0.0   内部版本号 100 3.渠道名 应用市场_专版类别首拼 4.包名  通用前缀.专版类别首拼 5.首页标题  = 应用名  6.主色调（tab） 、应用图标统一 7.发现内的图标 7.第一">
 <meta name="twitter:image" content="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/2017/07/08/记一次gradle多渠道，功能分割/首页.png">
   
     <link rel="alternate" href="/atom.xml" title="程方明" type="application/atom+xml">
@@ -103,8 +108,8 @@
 <p>羽毛球  乒乓球  网球  台球  排球</p>
 <p>直播帝排球  我爱排球</p>
 <p>2.版本号 1.0.0   内部版本号 100</p>
-<p>3.渠道  tg_ymq  tg_tq  tg_wq  tg<em>ppq    tg</em>其它渠道</p>
-<p>4.包名  com.zhibodi.paiqiu  com.zhibodi.wangqiu  com.zhibodi.pingpangqiu</p>
+<p>3.渠道名 应用市场_专版类别首拼</p>
+<p>4.包名  通用前缀.专版类别首拼</p>
 <p>5.首页标题  = 应用名 </p>
 <p>6.主色调（tab） 、应用图标统一</p>
 <p>7.发现内的图标</p>
@@ -112,16 +117,33 @@
 <p>PM这个需求主要是做ASO，主APP可以获得所有赛事的信息，子包需要将主包的功能分离，尽量复用主包的代码</p>
 <h2 id="主包的UI结构"><a href="#主包的UI结构" class="headerlink" title="主包的UI结构"></a>主包的UI结构</h2><ol>
 <li>底部的Tab采用RecyclerView来实现，其中Tab的资源文件是本地，这个图片每个专版的图标主色调不一样，<br>所以RecyclerView的Adapter需要重写</li>
-<li>MainActivity布局：FrameLayout作为四个Tab功能的实现占位符，recyclerView的Item点击实现事件<br>实现往FrameLayout里添加Fragment(第一次add,之后show,hide);<h3 id="主页结构"><a href="#主页结构" class="headerlink" title="主页结构"></a>主页结构</h3><img src="2017/07/08/记一次gradle多渠道，功能分割/首页.png" alt="MainActivity Layout结构"><br>采用TabLayout+ViewPager,ViewPager里的Fragment实现了懒加载</li>
+<li>MainActivity布局：FrameLayout作为四个Tab功能的实现占位符，recyclerView的Item点击实现事件<br>实现往FrameLayout里添加Fragment(第一次add,之后show,hide);<h3 id="主页结构"><a href="#主页结构" class="headerlink" title="主页结构"></a>主页结构</h3></li>
 </ol>
-<h3 id="赛事结构"><a href="#赛事结构" class="headerlink" title="赛事结构"></a>赛事结构</h3><p>赛事页主要是一个RecyclerView</p>
-<h3 id="新闻结构"><a href="#新闻结构" class="headerlink" title="新闻结构"></a>新闻结构</h3><p>新闻页，TabLayout+ViewPager,外层ViewPager里的Fragment再嵌套一个TabLayout+ViewPager,其中允许外层的ViewPager侧滑<br>禁止内层ViewPager,也就是在内层ViewPager滑动，带动是外层ViewPager侧滑，而不是内层</p>
-<h3 id="发现页"><a href="#发现页" class="headerlink" title="发现页"></a>发现页</h3><p>发现页，采用一个recycler实现，图片服务传来的。</p>
+<p><img src="2017/07/08/记一次gradle多渠道，功能分割/首页.png" alt="MainActivity Layout结构"></p>
+<p>采用TabLayout+ViewPager,ViewPager里的Fragment实现了懒加载</p>
+<h3 id="赛事结构"><a href="#赛事结构" class="headerlink" title="赛事结构"></a>赛事结构</h3><p><img src="2017/07/08/记一次gradle多渠道，功能分割/赛事.jpg" alt="赛事 Layout结构"></p>
+<p>赛事页主要是一个RecyclerView</p>
+<h3 id="新闻结构"><a href="#新闻结构" class="headerlink" title="新闻结构"></a>新闻结构</h3><p><img src="2017/07/08/记一次gradle多渠道，功能分割/新闻页.jpg" alt="新闻 Layout结构"></p>
+<p>新闻页，TabLayout+ViewPager,外层ViewPager里的Fragment再嵌套一个TabLayout+ViewPager,其中允许外层的ViewPager侧滑禁止内层ViewPager,也就是在内层ViewPager滑动，带动是外层ViewPager侧滑，而不是内层</p>
+<h3 id="发现页"><a href="#发现页" class="headerlink" title="发现页"></a>发现页</h3><p><img src="2017/07/08/记一次gradle多渠道，功能分割/新闻页.jpg" alt="发现 Layout结构"></p>
+<p>发现页，采用一个RecyclerView实现，图片是网络资源的。</p>
+<h3 id="赛事类详情页"><a href="#赛事类详情页" class="headerlink" title="赛事类详情页"></a>赛事类详情页</h3><p>赛事的详情的结构和新闻类似，只不过根据不同的类型创建了不懂Fragment模板，当然ViewPager里的Fragment都要懒加载</p>
+<p>主包的功能大致介绍完了，在子包要改的也是这些</p>
+<h2 id="按功能抽离主包源文件"><a href="#按功能抽离主包源文件" class="headerlink" title="按功能抽离主包源文件"></a>按功能抽离主包源文件</h2><p>我们主要用到就是gradle android插件中的sourceSets这属性，他能够自定义Android工程的目录的结构</p>
+<p>我们主要用到有java, res, manifest, 更多源文件目录设置，参见官网啦</p>
+<p>首先我们需要把主包Tab的图片，App图标资源文件抽离出成两个单独的目录</p>
+<p><img src="2017/07/08/记一次gradle多渠道，功能分割/主包目录结构.jpg" alt="主包资源目录"></p>
+<p>res_color表示是color颜色主题的底部4个tab</p>
+<p>在android添加如下sourceSets，Android Studio就会自动标识源文件目录啦</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div><div class="line">8</div><div class="line">9</div><div class="line">10</div><div class="line">11</div><div class="line">12</div><div class="line">13</div><div class="line">14</div><div class="line">15</div><div class="line">16</div><div class="line">17</div></pre></td><td class="code"><pre><div class="line">apply plugin: &apos;com.android.application&apos;</div><div class="line"></div><div class="line">android &#123;</div><div class="line">    ......</div><div class="line">    sourceSets &#123;</div><div class="line">        // Encapsulates configurations for the main source set.</div><div class="line">        main &#123;</div><div class="line">            java.srcDirs = [&apos;src/main/java&apos;]    //java文件目录</div><div class="line">            res.srcDirs = [&quot;src/main/res&quot;,</div><div class="line">                           &quot;src/main/res_main&quot;,</div><div class="line">                           &quot;src/main/res_main_icon&quot;] // 资源文件</div><div class="line">            manifest.srcFile(&apos;src/main/AndroidManifest.xml&apos;)   // Manifest文件</div><div class="line">        &#125;</div><div class="line">    &#125;</div><div class="line">    .....</div><div class="line">&#125;</div><div class="line">.......</div></pre></td></tr></table></figure>
+<p>至此我们已经把主包的资源文件抽离完成了。把app/build.gradle 拷贝一份到app/gradle目录下，我们把他命名为normal.gradle</p>
+<h2 id="根据自己的需求编写不一致的页面和逻辑"><a href="#根据自己的需求编写不一致的页面和逻辑" class="headerlink" title="根据自己的需求编写不一致的页面和逻辑"></a>根据自己的需求编写不一致的页面和逻辑</h2><p>根据自己需求将主包java文件迁移到，子包的java源文件，这些java文件，绝大数的的业务逻辑与主包一致，只有少部分不一致，我们我新建一个java源文件的目录的原因是，不在主包的Java文件源文件中添写if else，从而达到不污染主包源文件，而是通过新建新的Java文件来实现，相同的功能，自己也少烧脑，不用也把自己绕晕了</p>
+<p><img src="2017/07/08/记一次gradle多渠道，功能分割/子包结构.jpg" alt="子包资源目录"></p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/" data-id="cj4vabkdm0004uch8om48pdrs" class="article-share-link">分享</a>
+      <a data-url="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/" data-id="cj4vhbnbv0004dkh8y7kse426" class="article-share-link">分享</a>
       
       
       
@@ -169,7 +191,7 @@
       
         <strong class="toc-title">文章目录</strong>
         <div class="toc-widget-list">
-              <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#PM-的需求"><span class="toc-number">1.</span> <span class="toc-text">PM 的需求</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#主包的UI结构"><span class="toc-number">2.</span> <span class="toc-text">主包的UI结构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#主页结构"><span class="toc-number">2.1.</span> <span class="toc-text">主页结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#赛事结构"><span class="toc-number">2.2.</span> <span class="toc-text">赛事结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#新闻结构"><span class="toc-number">2.3.</span> <span class="toc-text">新闻结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#发现页"><span class="toc-number">2.4.</span> <span class="toc-text">发现页</span></a></li></ol></li></ol>
+              <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#PM-的需求"><span class="toc-number">1.</span> <span class="toc-text">PM 的需求</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#主包的UI结构"><span class="toc-number">2.</span> <span class="toc-text">主包的UI结构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#主页结构"><span class="toc-number">2.1.</span> <span class="toc-text">主页结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#赛事结构"><span class="toc-number">2.2.</span> <span class="toc-text">赛事结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#新闻结构"><span class="toc-number">2.3.</span> <span class="toc-text">新闻结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#发现页"><span class="toc-number">2.4.</span> <span class="toc-text">发现页</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#赛事类详情页"><span class="toc-number">2.5.</span> <span class="toc-text">赛事类详情页</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#按功能抽离主包源文件"><span class="toc-number">3.</span> <span class="toc-text">按功能抽离主包源文件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#根据自己的需求编写不一致的页面和逻辑"><span class="toc-number">4.</span> <span class="toc-text">根据自己的需求编写不一致的页面和逻辑</span></a></li></ol>
           </div>
       </div>
     </div>
