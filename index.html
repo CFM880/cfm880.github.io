@@ -110,7 +110,7 @@
 <p>PM这个需求主要是做ASO，主APP可以获得所有赛事的信息，子包需要将主包的功能分离，尽量复用主包的代码</p>
 <h2 id="主包的UI结构"><a href="#主包的UI结构" class="headerlink" title="主包的UI结构"></a>主包的UI结构</h2><ol>
 <li>底部的Tab采用RecyclerView来实现，其中Tab的资源文件是本地，这个图片每个专版的图标主色调不一样，<br>所以RecyclerView的Adapter需要重写</li>
-<li>MainActivity布局：FrameLayout作为四个Tab功能的实现占位符，recyclerView的Item点击实现事件<br>实现往FrameLayout里添加Fragment(第一次add,之后show,hide);<h3 id="主页结构"><a href="#主页结构" class="headerlink" title="主页结构"></a>主页结构</h3><img src="image/首页.png" alt="MainActivity Layout结构"><br>采用TabLayout+ViewPager,ViewPager里的Fragment实现了懒加载</li>
+<li>MainActivity布局：FrameLayout作为四个Tab功能的实现占位符，recyclerView的Item点击实现事件<br>实现往FrameLayout里添加Fragment(第一次add,之后show,hide);<h3 id="主页结构"><a href="#主页结构" class="headerlink" title="主页结构"></a>主页结构</h3><img src="2017/07/08/记一次gradle多渠道，功能分割/首页.png" alt="MainActivity Layout结构"><br>采用TabLayout+ViewPager,ViewPager里的Fragment实现了懒加载</li>
 </ol>
 <h3 id="赛事结构"><a href="#赛事结构" class="headerlink" title="赛事结构"></a>赛事结构</h3><p>赛事页主要是一个RecyclerView</p>
 <h3 id="新闻结构"><a href="#新闻结构" class="headerlink" title="新闻结构"></a>新闻结构</h3><p>新闻页，TabLayout+ViewPager,外层ViewPager里的Fragment再嵌套一个TabLayout+ViewPager,其中允许外层的ViewPager侧滑<br>禁止内层ViewPager,也就是在内层ViewPager滑动，带动是外层ViewPager侧滑，而不是内层</p>
@@ -119,7 +119,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/" data-id="cj4v95b5o0003l4h88n64i45r" class="article-share-link">分享</a>
+      <a data-url="http://cfm880.github.io/2017/07/08/记一次gradle多渠道，功能分割/" data-id="cj4vabkdm0004uch8om48pdrs" class="article-share-link">分享</a>
       
       
       
@@ -165,7 +165,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://cfm880.github.io/2017/06/17/我的博客/" data-id="cj4v95b5p0004l4h877rwwe4h" class="article-share-link">分享</a>
+      <a data-url="http://cfm880.github.io/2017/06/17/我的博客/" data-id="cj4vabkdl0003uch8fexly172" class="article-share-link">分享</a>
       
       
       
@@ -209,7 +209,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://cfm880.github.io/2016/03/05/git-版本回退-并更新到git仓库/" data-id="cj4v95b5j0001l4h89g38g261" class="article-share-link">分享</a>
+      <a data-url="http://cfm880.github.io/2016/03/05/git-版本回退-并更新到git仓库/" data-id="cj4vabkdg0001uch85ktr7hu9" class="article-share-link">分享</a>
       
       
       
@@ -257,7 +257,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://cfm880.github.io/2015/12/11/Ubuntu终端只显示当前文件目录/" data-id="cj4v95b5f0000l4h8gkg5yqq5" class="article-share-link">分享</a>
+      <a data-url="http://cfm880.github.io/2015/12/11/Ubuntu终端只显示当前文件目录/" data-id="cj4vabkdc0000uch8mnwih0n1" class="article-share-link">分享</a>
       
       
       
